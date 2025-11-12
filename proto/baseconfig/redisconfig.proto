@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegen.proto";
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message RedisConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+  };
+
+  string addr = 1 [
+    (codegen.config.field).default = "localhost:6379",
+    (codegen.log.field).loggable   = true
+  ];
+
+  int32 pool_size = 2 [
+    (codegen.config.field).default = "32",
+    (codegen.log.field).loggable   = true
+  ];
+
+  codegen.Duration pool_timeout = 3 [
+    (codegen.config.field).default = "1s",
+    (codegen.log.field).loggable   = true
+  ];
+
+  bool cluster_read_only = 4 [(codegen.log.field).loggable = true];
+
+  codegen.Duration dial_timeout = 5 [
+    (codegen.config.field).default = "5s",
+    (codegen.log.field).loggable   = true
+  ];
+}

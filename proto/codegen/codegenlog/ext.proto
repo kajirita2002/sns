@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package codegen.log;
+
+import "google/protobuf/descriptor.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/codegen/codegenlog";
+
+extend google.protobuf.MessageOptions { MessageOptionLog message = 4000; }
+
+message MessageOptionLog {
+  bool disabled                     = 1;
+  bool zap_marshallogobject_enabled = 2;
+  bool slog_logvaluer_enabled       = 3;
+}
+
+extend google.protobuf.FieldOptions { FieldOptionLog field = 4000; }
+
+message FieldOptionLog {
+  bool loggable           = 1;
+  bool loggable_with_mask = 2;
+}

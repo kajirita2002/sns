@@ -1,0 +1,29 @@
+# Social graph domain types
+
+type Follower {
+  userId: ID!
+  username: String!
+  bio: String
+  email: String @auth
+  createdAt: Int64!
+
+  isFollowing: Boolean!
+  isFollowed: Boolean!
+
+  followersCount: Int!
+  followeesCount: Int!
+}
+
+type Followee {
+  userId: ID!
+  username: String!
+  bio: String
+  email: String @auth
+  createdAt: Int64!
+
+  isFollowing: Boolean!
+  isFollowed: Boolean!
+
+  followersCount: Int!
+  followeesCount: Int!
+}

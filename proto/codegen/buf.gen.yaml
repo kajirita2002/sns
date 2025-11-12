@@ -1,0 +1,14 @@
+version: v2
+
+# Filter to only generate for proto files in the current directory.
+inputs:
+  - directory: ../
+    paths:
+      - .
+
+# List of plugins to run.
+plugins:
+  - remote: buf.build/protocolbuffers/go:v1.28.1
+    out: ../..
+    opt:
+      - module=github.com/kajirita2002/sns

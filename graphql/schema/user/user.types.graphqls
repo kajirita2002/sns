@@ -1,0 +1,42 @@
+type User @auth(roles: [USER, MOD, ADMIN]) {
+  id: ID!
+  username: String!
+  email: String! @auth
+  bio: String
+  role: Role!
+
+  # Timestamps
+  createdAt: Int64!
+  updatedAt: Int64!
+
+  # Relations
+  posts(
+    status: PostStatus
+    first: Int = 20
+    after: String
+    before: String
+    last: Int
+    orderBy: PostOrder = { field: UPDATED_AT, direction: DESC }
+  ): PostConnection!
+  followers(
+    first: Int = 20
+    after: String
+    orderBy: FollowOrder = { field: CREATED_AT, direction: DESC }
+  ): FollowerConnection!
+  following(
+    first: Int = 20
+    after: String
+    orderBy: FollowOrder = { field: CREATED_AT, direction: DESC }
+  ): FolloweeConnection!
+
+  # Statistics
+  postsCount: Int!
+  followersCount: Int!
+  followingCount: Int!
+
+  # Computed fields
+  isFollowing: Boolean! @auth
+  isFollowedBy: Boolean! @auth
+}
+
+enum Role { USER MOD ADMIN }

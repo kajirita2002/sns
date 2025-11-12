@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package codegen;
+
+import "google/protobuf/descriptor.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/codegen";
+
+message Duration {}
+
+message Timestamp {}

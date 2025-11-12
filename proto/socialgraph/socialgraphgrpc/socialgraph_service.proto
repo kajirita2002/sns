@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package kajirita2002.socialgraph.grpc;
+
+import "socialgraph/socialgraphgrpc/follower.proto";
+import "socialgraph/socialgraphgrpc/followee.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/socialgraph/socialgraphgrpc";
+
+service SocialGraphService {
+  rpc FollowUser(FollowUserRequest) returns (FollowUserResponse);
+  rpc UnfollowUser(UnfollowUserRequest) returns (UnfollowUserResponse);
+  rpc GetFollowerPage(GetFollowerPageRequest) returns (GetFollowerPageResponse);
+  rpc GetFolloweePage(GetFolloweePageRequest) returns (GetFolloweePageResponse);
+}
+
+message FollowUserRequest {
+  string actor_id  = 1;
+  string target_id = 2;
+}
+
+message FollowUserResponse {}
+
+message UnfollowUserRequest {
+  string actor_id  = 1;
+  string target_id = 2;
+}
+
+message UnfollowUserResponse {}
+
+message GetFollowerPageRequest {
+  string user_id        = 1;
+  string viewer_user_id = 2;
+  string cursor         = 3;
+  int32  page_size      = 4;
+  string order_by       = 5;
+}
+
+message GetFollowerPageResponse {
+  FollowerPage follower_page = 1;
+}
+
+message GetFolloweePageRequest {
+  string user_id        = 1;
+  string viewer_user_id = 2;
+  string cursor         = 3;
+  int32  page_size      = 4;
+  string order_by       = 5;
+}
+
+message GetFolloweePageResponse {
+  FolloweePage followee_page = 1;
+}

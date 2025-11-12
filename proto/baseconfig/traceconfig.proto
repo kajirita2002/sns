@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegen.proto";
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+import "codegen/codegenvalidation/ext.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message TraceConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+  };
+
+  option (codegen.validation.message) = {
+    enabled: false,
+    if: "message.enabled == true",
+  };
+
+  bool enabled = 1 [(codegen.log.field).loggable = true];
+
+  repeated string backend_types = 2 [
+    (codegen.validation.field)   = { validator_funcs: [ 'ElementIn("otel")' ] },
+    (codegen.log.field).loggable = true
+  ];
+
+  optional OtelTraceConfig otel = 3 [
+    (codegen.validation.field) = {
+      if: "list_contain(message.backend_types, 'otel')",
+      validator_funcs: [ "Exist" ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+}
+
+message OtelTraceConfig {
+  GCPTraceExporterConfig gcptrace_exporter = 1
+      [(codegen.log.field).loggable = true];
+
+  OtelExporterOTLPConfig otlp_exporter = 2
+      [(codegen.log.field).loggable = true];
+
+  OtelExporterDDOtelConfig ddotel_exporter = 3
+      [(codegen.log.field).loggable = true];
+
+  float sample_rate = 4 [(codegen.log.field).loggable = true];
+
+  codegen.Duration force_flush_timeout = 5 [
+    (codegen.config.field).default = "5s",
+    (codegen.log.field).loggable   = true
+  ];
+
+  codegen.Duration shutdown_timeout = 6 [
+    (codegen.config.field).default = "5s",
+    (codegen.log.field).loggable   = true
+  ];
+
+  int32 log_verbosity_level = 7 [(codegen.log.field).loggable = true];
+}
+
+message GCPTraceExporterConfig {
+  bool enabled = 1 [(codegen.log.field).loggable = true];
+}
+
+message OtelExporterDDOtelConfig {
+  option (codegen.validation.message) = {
+    enabled: false,
+    if: "message.enabled == true",
+  };
+
+  bool enabled = 1 [(codegen.log.field).loggable = true];
+
+  string dogstats_host = 2 [
+    (codegen.validation.field)   = { validator_funcs: [ "NotEmpty" ] },
+    (codegen.log.field).loggable = true
+  ];
+
+  int32 dogstats_port = 3 [
+    (codegen.config.field).default = "4317",
+    (codegen.log.field).loggable   = true
+  ];
+}
+
+message OtelExporterOTLPConfig {
+  option (codegen.validation.message) = {
+    enabled: false,
+    if: "message.enabled == true",
+  };
+
+  bool enabled = 1 [(codegen.log.field).loggable = true];
+
+  string collector_host = 2 [
+    (codegen.validation.field)   = { validator_funcs: [ "NotEmpty" ] },
+    (codegen.log.field).loggable = true
+  ];
+
+  int32 collector_port = 3 [
+    (codegen.config.field).default = "4317",
+    (codegen.log.field).loggable   = true
+  ];
+}

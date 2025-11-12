@@ -1,0 +1,8 @@
+{
+  "rules": ["enum-values-sorted-alphabetically"],
+  "schemaPaths": ["graqhql/schema/**.graphql"],
+  "customRulePaths": ["graqhql/schema/custom/rules/*.js"],
+  "rulesOptions": {
+      "enum-values-sorted-alphabetically": { "sortOrder": "lexicographical" }
+    }
+}

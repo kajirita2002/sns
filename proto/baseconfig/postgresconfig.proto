@@ -1,0 +1,129 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegen.proto";
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+import "codegen/codegenvalidation/ext.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message PostgresConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+  };
+
+  // If use_iam_authn is true, read_uri and write_uri must be empty.
+  // Otherwise, read_host and write_host must be set.
+  bool use_iam_authn = 1 [
+    (codegen.config.field).default = "false",
+    (codegen.log.field).loggable   = true
+  ];
+
+  string read_uri = 2 [
+    (codegen.validation.field) = {
+      if: "message.use_iam_authn == true",
+      validator_funcs: [ "NotEmpty" ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  string write_uri = 3 [
+    (codegen.validation.field) = {
+      if: "message.use_iam_authn == true",
+      validator_funcs: [ "NotEmpty" ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  string read_host = 4 [
+    (codegen.validation.field) = {
+      if: "message.use_iam_authn == false",
+      validator_funcs: [ "NotEmpty" ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  string write_host = 5 [
+    (codegen.validation.field) = {
+      if: "message.use_iam_authn == false",
+      validator_funcs: [ "NotEmpty" ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  int32 port = 6 [
+    (codegen.validation.field)     = { validator_funcs: [ "Range(1, 65535)" ] },
+    (codegen.config.field).default = "5432",
+    (codegen.log.field).loggable   = true
+  ];
+
+  string database = 7 [
+    (codegen.validation.field)   = { validator_funcs: [ "NotEmpty" ] },
+    (codegen.log.field).loggable = true
+  ];
+
+  string user = 8 [
+    (codegen.validation.field)   = { validator_funcs: [ "NotEmpty" ] },
+    (codegen.log.field).loggable = true
+  ];
+
+  string password = 9 [
+    (codegen.validation.field) = {
+      if: "message.use_iam_authn == false",
+      validator_funcs: [ "NotEmpty" ]
+    },
+    (codegen.log.field).loggable_with_mask = true
+  ];
+
+  codegen.Duration connect_timeout = 20 [
+    (codegen.config.field).default = "15s",
+    (codegen.log.field).loggable   = true
+  ];
+
+  codegen.Duration max_conn_lifetime = 21 [
+    (codegen.config.field).default = "1h",
+    (codegen.log.field).loggable   = true
+  ];
+
+  codegen.Duration max_conn_lifetime_jitter = 22 [
+    (codegen.config.field).default = "10m",
+    (codegen.log.field).loggable   = true
+  ];
+
+  codegen.Duration max_conn_idle_time = 23 [
+    (codegen.config.field).default = "30m",
+    (codegen.log.field).loggable   = true
+  ];
+
+  int32 read_max_conns = 24 [
+    (codegen.config.field).default = "128",
+    (codegen.log.field).loggable   = true
+  ];
+
+  int32 read_min_conns = 25 [
+    (codegen.config.field).default = "32",
+    (codegen.log.field).loggable   = true
+  ];
+
+  int32 write_max_conns = 26 [
+    (codegen.config.field).default = "128",
+    (codegen.log.field).loggable   = true
+  ];
+
+  int32 write_min_conns = 27 [
+    (codegen.config.field).default = "4",
+    (codegen.log.field).loggable   = true
+  ];
+
+  codegen.Duration health_check_period = 28 [
+    (codegen.config.field).default = "1s",
+    (codegen.log.field).loggable   = true
+  ];
+
+  int32 fallbacks_count = 29 [
+    (codegen.config.field).default = "2",
+    (codegen.log.field).loggable   = true
+  ];
+}

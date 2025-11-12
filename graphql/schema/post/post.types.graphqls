@@ -1,0 +1,22 @@
+# Post domain types
+
+type Post {
+  id: ID!
+  title: String!
+  body: String!
+  status: PostStatus!
+
+  # Timestamps
+  createdAt: Int64!
+  updatedAt: Int64!
+
+  # Relations
+  author: User!
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+  DELETED
+}

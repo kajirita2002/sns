@@ -1,0 +1,31 @@
+type Query {
+  me: User! @auth
+  user(id: ID!): User
+  users(first: Int, after: String, before: String, last: Int): UserConnection!
+
+  followers(
+    userId: ID!
+    viewerId: ID
+    first: Int = 20
+    after: String
+    orderBy: FollowOrder = { field: CREATED_AT, direction: DESC }
+  ): FollowerConnection!
+  followees(
+    userId: ID!
+    viewerId: ID
+    first: Int = 20
+    after: String
+    orderBy: FollowOrder = { field: CREATED_AT, direction: DESC }
+  ): FolloweeConnection!
+
+  post(id: ID!): Post
+  posts(
+    userId: ID
+    status: PostStatus
+    first: Int = 20
+    after: String
+    before: String
+    last: Int
+    orderBy: PostOrder = { field: UPDATED_AT, direction: DESC }
+  ): PostConnection!
+}

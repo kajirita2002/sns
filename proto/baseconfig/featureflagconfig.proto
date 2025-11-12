@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegen.proto";
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+import "codegen/codegenvalidation/ext.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message FeatureFlagConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+  };
+
+  option (codegen.validation.message) = {
+    enabled: true,
+    if: "message.enabled == true",
+  };
+
+  bool enabled = 1 [(codegen.log.field).loggable = true];
+
+  repeated string backend_types = 2 [
+    (codegen.validation.field) = {
+      validator_funcs: [ 'ElementIn("bucketeer", "envvar")' ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  optional BucketeerConfig bucketeer = 3 [
+    (codegen.validation.field) = {
+      if: "list_contain(message.backend_types, 'bucketeer')",
+      validator_funcs: [ "Exist" ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+}
+
+message BucketeerConfig {
+  string api_host = 1 [
+    (codegen.validation.field)   = { validator_funcs: [ "LenRange(10, 255)" ] },
+    (codegen.log.field).loggable = true
+  ];
+
+  int32 api_port = 2 [
+    (codegen.config.field).default = "443",
+    (codegen.validation.field)     = { validator_funcs: [ "GreaterThan(0)" ] },
+    (codegen.log.field).loggable   = true
+  ];
+
+  string api_key = 4 [
+    (codegen.validation.field)             = { validator_funcs: [ "NotEmpty" ] },
+    (codegen.log.field).loggable_with_mask = true
+  ];
+
+  codegen.Duration cache_polling_interval = 5 [
+    (codegen.config.field).default = "5m",
+    (codegen.log.field).loggable   = true,
+    (codegen.validation.field)     = { validator_funcs: [ "GreaterThan(0)" ] }
+  ];
+
+  int32 event_queue_capacity = 6 [
+    (codegen.config.field).default = "100000",
+    (codegen.log.field).loggable   = true,
+    (codegen.validation.field)     = { validator_funcs: [ "GreaterThan(0)" ] }
+  ];
+
+  int32 event_flush_worker_num = 7 [
+    (codegen.config.field).default = "50",
+    (codegen.log.field).loggable   = true,
+    (codegen.validation.field)     = { validator_funcs: [ "GreaterThan(0)" ] }
+  ];
+
+  codegen.Duration event_flush_interval = 8 [
+    (codegen.config.field).default = "1m",
+    (codegen.log.field).loggable   = true,
+    (codegen.validation.field)     = { validator_funcs: [ "GreaterThan(0)" ] }
+  ];
+
+  int32 event_flush_size = 9 [
+    (codegen.config.field).default = "100",
+    (codegen.log.field).loggable   = true,
+    (codegen.validation.field)     = { validator_funcs: [ "GreaterThan(0)" ] }
+  ];
+
+  bool enable_local_evaluation = 10 [
+    (codegen.config.field).default = "true",
+    (codegen.log.field).loggable   = true
+  ];
+}

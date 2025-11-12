@@ -1,0 +1,11 @@
+input CreateUserInput {
+  username: String!
+  email: String!
+  bio: String
+}
+
+input UpdateUserInput {
+  username: String
+  email: String
+  bio: String
+}

@@ -1,0 +1,103 @@
+{
+  "type" : "record",
+  "name" : "AccessLog",
+  "namespace" : "tv.abema.avro",
+  "fields" : [ {
+    "name" : "time",
+    "type" : [ "null", {"type" : "long", "logicalType" : "timestamp-millis"} ],
+    "logicalType" : [ "null", "timestamp-millis"],
+    "default" : null
+  }, {
+    "name" : "id",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "ip",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "method",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "path",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "query",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "route",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "agent",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "size",
+    "type" : [ "null", "int" ],
+    "default" : null
+  }, {
+    "name" : "bodySize",
+    "type" : [ "null", "int" ],
+    "default" : null
+  }, {
+    "name" : "status",
+    "type" : [ "null", "int" ],
+    "default" : null
+  }, {
+    "name" : "latency",
+    "type" : [ "null", "int" ],
+    "default" : null
+  }, {
+    "name" : "country",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "city",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "userId",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "deviceId",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "os",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "version",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "via",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "xff",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "requestId",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "accept",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "acceptEncoding",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "contentEncoding",
+    "type" : [ "null", "string" ],
+    "default" : null
+  } ]
+}

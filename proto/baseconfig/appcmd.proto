@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+import "codegen/codegenvalidation/ext.proto";
+import "baseconfig/logconfig.proto";
+import "baseconfig/profileconfig.proto";
+import "baseconfig/traceconfig.proto";
+import "baseconfig/featureflagconfig.proto";
+import "baseconfig/errorreportconfig.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message AppCmdConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+    usage_guide_enabled: true,
+    env_prefix: "ABM_"
+  };
+
+  option (codegen.validation.message) = {
+    enabled: true,
+  };
+
+  string name = 1 [(codegen.log.field).loggable = true];
+
+  string env = 2 [
+    (codegen.validation.field) = {
+      validator_funcs: [ 'In("local", "development", "production")' ]
+    },
+    (codegen.config.field).default = "local",
+    (codegen.log.field).loggable   = true
+  ];
+
+  bool adjust_go_max_procs = 3 [(codegen.log.field).loggable = true];
+
+  LogConfig log = 4 [(codegen.log.field).loggable = true];
+
+  ProfileConfig profile = 5 [(codegen.log.field).loggable = true];
+
+  TraceConfig trace = 6 [(codegen.log.field).loggable = true];
+
+  FeatureFlagConfig feature_flag = 7 [(codegen.log.field).loggable = true];
+
+  ErrorReportConfig error_report = 8 [(codegen.log.field).loggable = true];
+}

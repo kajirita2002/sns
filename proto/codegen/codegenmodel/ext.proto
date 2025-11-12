@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package codegen.model;
+
+import "google/protobuf/descriptor.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/codegen/codegenmodel";
+
+extend google.protobuf.MessageOptions { MessageOptionModel message = 1000; }
+
+message MessageOptionModel {
+  bool enabled          = 1;
+  bool getter_enabled   = 2;
+  bool setter_enabled   = 3;
+  bool json_tag_enabled = 4;
+  bool bson_tag_enabled = 5;
+  bool updater_enabled  = 6;
+}
+
+extend google.protobuf.FieldOptions { FieldOptionModel field = 1000; }
+
+message FieldOptionModel {
+  string json_tag = 1;
+  string bson_tag = 2;
+}

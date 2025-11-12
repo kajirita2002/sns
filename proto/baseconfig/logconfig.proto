@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+import "codegen/codegenvalidation/ext.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message LogConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+  };
+
+  option (codegen.validation.message) = {
+    enabled: true,
+    if: "message.enabled == true",
+  };
+
+  bool enabled = 1 [
+    (codegen.log.field).loggable   = true,
+    (codegen.config.field).default = "true"
+  ];
+
+  string level = 2 [
+    (codegen.config.field).default = "info",
+    (codegen.validation.field)     = {
+      validator_funcs: [ 'In("debug", "info", "warn", "error", "fatal")' ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  string encoder = 3 [
+    (codegen.config.field).default = "console",
+    (codegen.validation.field)     = {
+      validator_funcs: [ 'In("console", "json", "gcp")' ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  bool service_context_disabled = 4 [
+    (codegen.config.field).default = "false",
+    (codegen.log.field).loggable   = true
+  ];
+}

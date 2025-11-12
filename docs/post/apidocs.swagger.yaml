@@ -1,0 +1,91 @@
+swagger: "2.0"
+info:
+  title: post/postgrpc/post.proto
+  version: version not set
+tags:
+  - name: PostService
+consumes:
+  - application/json
+produces:
+  - application/json
+paths: {}
+definitions:
+  grpcBatchGetPostsResponse:
+    type: object
+    properties:
+      posts:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/grpcPost'
+  grpcCreatePostResponse:
+    type: object
+    properties:
+      post:
+        $ref: '#/definitions/grpcPost'
+  grpcDeletePostResponse:
+    type: object
+    properties:
+      post:
+        $ref: '#/definitions/grpcPost'
+        title: 削除されたPost（削除前の状態）
+  grpcGetPostResponse:
+    type: object
+    properties:
+      post:
+        $ref: '#/definitions/grpcPost'
+  grpcListPostsResponse:
+    type: object
+    properties:
+      posts:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/grpcPost'
+        title: 取得したPost一覧
+      next_page_token:
+        type: string
+        title: 'AIP-158準拠: 次のページがある場合のトークン（最終ページの場合は空文字列）'
+      total_count:
+        type: integer
+        format: int32
+        title: '総件数（オプショナル: ページネーションには不要だが、UIに便利）'
+  grpcPost:
+    type: object
+    properties:
+      id:
+        type: string
+        title: ID（読み取り専用）
+      title:
+        type: string
+        title: タイトル（Required）
+      body:
+        type: string
+        title: 本文（Required）
+      user_id:
+        type: string
+        title: ユーザーID（Required）
+      status:
+        $ref: '#/definitions/grpcPostStatus'
+        title: ステータス（Required）
+      created_at:
+        type: string
+        format: int64
+        title: 作成日時（読み取り専用）
+      updated_at:
+        type: string
+        format: int64
+        title: 更新日時（読み取り専用）
+    title: メッセージ
+  grpcPostStatus:
+    type: string
+    enum:
+      - DRAFT
+      - PUBLISHED
+      - ARCHIVED
+      - DELETED
+  grpcUpdatePostResponse:
+    type: object
+    properties:
+      post:
+        $ref: '#/definitions/grpcPost'

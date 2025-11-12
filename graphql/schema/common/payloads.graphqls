@@ -1,0 +1,10 @@
+type DeletePayload {
+  ok: Boolean!
+  id: ID
+}
+
+type FieldError {
+  field: String!
+  message: String!
+  code: String
+}

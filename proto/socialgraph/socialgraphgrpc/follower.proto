@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package kajirita2002.socialgraph.grpc;
+
+option go_package = "github.com/kajirita2002/sns/protogo/socialgraph/socialgraphgrpc";
+
+message Follower {
+  string user_id    = 1;
+  string username   = 2;
+  string bio        = 3;
+  string email      = 4;
+  int64  created_at = 5;
+  int64  updated_at = 6;
+
+  bool is_following = 7;
+  bool is_followed  = 8;
+
+  int32 flower_count  = 9;
+  int32 flowing_count = 10;
+}
+
+message FollowerPage {
+  repeated Follower followers   = 1;
+  string            next_cursor = 2;
+}

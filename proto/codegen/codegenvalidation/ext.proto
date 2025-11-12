@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package codegen.validation;
+
+import "google/protobuf/descriptor.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/codegen/codegenvalidation";
+
+extend google.protobuf.MessageOptions {
+  MessageOptionValidation message = 2000;
+}
+
+message MessageOptionValidation {
+  // Whether the validation is enabled or not for the message.
+  // Default is false.
+  bool enabled = 1;
+  // The list of custom rules to be applied.
+  ValidationRule          rule  = 2;
+  repeated ValidationRule rules = 3;
+  // Expression used to determine whether the validation on this field should be
+  // executed or not.
+  string if = 4;
+}
+
+extend google.protobuf.FieldOptions { FieldOptionValidation field = 2000; }
+
+message FieldOptionValidation {
+  // Expression used to determine whether the validation on this field should be
+  // executed or not.
+  string if = 1;
+  // The list of validator functions to be applied.
+  repeated string validator_funcs = 2;
+  // The list of custom rules to be applied.
+  ValidationRule          rule  = 3;
+  repeated ValidationRule rules = 4;
+}
+
+message ValidationRule {
+  // CEL expression used to determine whether the validation should be executed
+  // or not. In case the result is not true, the specified error message is
+  // returned. About CEL: https://cel.dev
+  string expr = 2;
+  // Error message to be returned when the expression evaluates to false.
+  string error_on_false = 3;
+}

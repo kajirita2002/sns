@@ -1,0 +1,9 @@
+enum FollowOrderField {
+  CREATED_AT
+  ID
+}
+
+input FollowOrder {
+  field: FollowOrderField! = CREATED_AT
+  direction: OrderDirection! = DESC
+}

@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package codegen.grpcclient;
+
+import "google/protobuf/descriptor.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/codegen/codegengrpcclient";
+
+extend google.protobuf.ServiceOptions {
+  ServiceOptionGrpcClient service = 5000;
+}
+
+message ServiceOptionGrpcClient { bool enabled = 1; }

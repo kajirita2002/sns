@@ -1,0 +1,30 @@
+version: v2
+
+inputs:
+  - directory: ../../
+    paths:
+      - ./
+
+plugins:
+  - remote: buf.build/protocolbuffers/go:v1.28.1
+    out: ../../../
+    opt: module=github.com/kajirita2002/sns
+  - remote: buf.build/grpc/go:v1.2.0
+    out: ../../../
+    opt: module=github.com/kajirita2002/sns
+  - remote: buf.build/bufbuild/validate-go:v1.1.0
+    out: ../../../
+    opt: module=github.com/kajirita2002/sns
+  - remote: buf.build/grpc-ecosystem/gateway:v2.18.0
+    out: ../../../
+    opt: module=github.com/kajirita2002/sns
+  - remote: buf.build/grpc-ecosystem/openapiv2:v2.18.0
+    out: ../../../docs/socialgraph
+    opt:
+      - allow_merge=true
+      - disable_default_errors=true
+      - logtostderr=true
+      - omit_enum_default_value=true
+      - json_names_for_fields=false
+      - visibility_restriction_selectors=HTTP
+      - output_format=yaml

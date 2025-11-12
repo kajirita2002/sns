@@ -1,0 +1,7 @@
+input FollowUserInput {
+  targetId: ID!
+}
+
+input UnfollowUserInput {
+  targetId: ID!
+}

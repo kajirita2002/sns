@@ -1,0 +1,100 @@
+swagger: "2.0"
+info:
+  title: socialgraph/socialgraphgrpc/followee.proto
+  version: version not set
+tags:
+  - name: SocialGraphService
+consumes:
+  - application/json
+produces:
+  - application/json
+paths: {}
+definitions:
+  grpcFollowUserResponse:
+    type: object
+  grpcFollowee:
+    type: object
+    properties:
+      user_id:
+        type: string
+      username:
+        type: string
+      bio:
+        type: string
+      email:
+        type: string
+      created_at:
+        type: string
+        format: int64
+      updated_at:
+        type: string
+        format: int64
+      is_following:
+        type: boolean
+      is_followed:
+        type: boolean
+      flower_count:
+        type: integer
+        format: int32
+      flowing_count:
+        type: integer
+        format: int32
+  grpcFolloweePage:
+    type: object
+    properties:
+      followees:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/grpcFollowee'
+      next_cursor:
+        type: string
+  grpcFollower:
+    type: object
+    properties:
+      user_id:
+        type: string
+      username:
+        type: string
+      bio:
+        type: string
+      email:
+        type: string
+      created_at:
+        type: string
+        format: int64
+      updated_at:
+        type: string
+        format: int64
+      is_following:
+        type: boolean
+      is_followed:
+        type: boolean
+      flower_count:
+        type: integer
+        format: int32
+      flowing_count:
+        type: integer
+        format: int32
+  grpcFollowerPage:
+    type: object
+    properties:
+      followers:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/grpcFollower'
+      next_cursor:
+        type: string
+  grpcGetFolloweePageResponse:
+    type: object
+    properties:
+      followee_page:
+        $ref: '#/definitions/grpcFolloweePage'
+  grpcGetFollowerPageResponse:
+    type: object
+    properties:
+      follower_page:
+        $ref: '#/definitions/grpcFollowerPage'
+  grpcUnfollowUserResponse:
+    type: object

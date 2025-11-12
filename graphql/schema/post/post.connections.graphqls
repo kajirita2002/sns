@@ -1,0 +1,15 @@
+# Connection types for pagination
+type PostConnection {
+  edges: [PostEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type PostEdge {
+  node: Post!
+  cursor: String!
+}
+
+enum PostOrderField { CREATED_AT UPDATED_AT TITLE }
+
+input PostOrder { field: PostOrderField!, direction: OrderDirection! }

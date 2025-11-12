@@ -1,0 +1,12 @@
+type Mutation {
+  createUser(input: CreateUserInput!): UserPayload!
+  updateUser(id: ID!, input: UpdateUserInput!): UserPayload!
+  deleteUser(id: ID!): DeletePayload!
+
+  followUser(input: FollowUserInput!): FollowPayload! @auth
+  unfollowUser(input: UnfollowUserInput!): UnfollowPayload! @auth
+
+  createPost(input: CreatePostInput!): PostPayload! @auth
+  updatePost(id: ID!, input: UpdatePostInput!): PostPayload! @auth
+  deletePost(id: ID!): DeletePayload! @auth
+}

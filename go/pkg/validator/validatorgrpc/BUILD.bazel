@@ -1,0 +1,11 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "validatorgrpc",
+    srcs = [
+        "client.go",
+        "server.go",
+    ],
+    importpath = "github.com/kajirita2002/sns/go/pkg/validator/validatorgrpc",
+    visibility = ["//visibility:public"],
+)

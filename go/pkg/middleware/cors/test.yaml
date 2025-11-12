@@ -1,0 +1,7 @@
+---
+- domain: sns
+  includeSubdomain: true
+  allowInsecure: true
+- domain: sns.github.io
+  includeSubdomain: true
+  allowInsecure: false

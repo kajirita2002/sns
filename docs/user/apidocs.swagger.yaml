@@ -1,0 +1,109 @@
+swagger: "2.0"
+info:
+  title: user/usergrpc/user.proto
+  version: version not set
+tags:
+  - name: UserService
+consumes:
+  - application/json
+produces:
+  - application/json
+paths: {}
+definitions:
+  grpcBatchGetUsersResponse:
+    type: object
+    properties:
+      users:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/grpcUser'
+  grpcCreateUserResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/grpcUser'
+  grpcDeleteUserResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/grpcUser'
+        title: 削除されたUser（削除前の状態）
+  grpcGetUserProfileResponse:
+    type: object
+    properties:
+      user_profile:
+        $ref: '#/definitions/grpcUserProfile'
+  grpcGetUserResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/grpcUser'
+  grpcListUsersResponse:
+    type: object
+    properties:
+      users:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/grpcUser'
+        title: 取得したUser一覧
+      next_page_token:
+        type: string
+        title: 'AIP-158準拠: 次のページがある場合のトークン（最終ページの場合は空文字列）'
+      total_count:
+        type: integer
+        format: int32
+        title: '総件数（オプショナル: ページネーションには不要だが、UIに便利）'
+  grpcUpdateUserResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/grpcUser'
+  grpcUser:
+    type: object
+    properties:
+      id:
+        type: string
+        title: ID（読み取り専用）
+      username:
+        type: string
+        title: ユーザー名（Required）
+      email:
+        type: string
+        title: メールアドレス（Required）
+      bio:
+        type: string
+        title: 自己紹介
+      created_at:
+        type: string
+        format: int64
+        title: 作成日時（読み取り専用）
+      updated_at:
+        type: string
+        format: int64
+        title: 更新日時（読み取り専用）
+    title: メッセージ
+  grpcUserProfile:
+    type: object
+    properties:
+      user_id:
+        type: string
+      username:
+        type: string
+      bio:
+        type: string
+      email:
+        type: string
+      created_at:
+        type: string
+        format: int64
+      updated_at:
+        type: string
+        format: int64
+      flower_count:
+        type: integer
+        format: int32
+      flowing_count:
+        type: integer
+        format: int32

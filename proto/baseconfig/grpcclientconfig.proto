@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegen.proto";
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+import "codegen/codegenvalidation/ext.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message GRPCClientConnConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+  };
+
+  option (codegen.validation.message) = {
+    enabled: true,
+  };
+
+  codegen.Duration dial_timeout = 1 [
+    (codegen.config.field).default = "30s",
+    (codegen.validation.field)     = {
+      validator_funcs: [ "RangeInSeconds(1, 300)" ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  codegen.Duration connect_backoff_max_delay = 2 [
+    (codegen.config.field).default = "5s",
+    (codegen.log.field).loggable   = true
+  ];
+
+  codegen.Duration keepalive_time = 3 [
+    (codegen.config.field).default = "30s",
+    (codegen.log.field).loggable   = true
+  ];
+
+  codegen.Duration keepalive_timeout = 4 [
+    (codegen.config.field).default = "10s",
+    (codegen.log.field).loggable   = true
+  ];
+
+  bool keepalive_permit_without_stream = 5
+      [(codegen.log.field).loggable = true];
+
+  bool wait_for_ready = 7 [(codegen.log.field).loggable = true];
+}

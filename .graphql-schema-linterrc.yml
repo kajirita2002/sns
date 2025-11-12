@@ -1,0 +1,28 @@
+rules:
+  enum-values-unique: error
+  input-object-values-unique: error
+  input-objects-have-description: warn
+  fields-have-description: warn
+  types-have-description: warn
+
+  enum-values-all-caps: error
+  input-object-values-camel-case: error
+  fields-camel-case: error
+  type-names-pascal-case: error
+
+  defined-types-are-used: error
+  known-types-are-defined: error
+
+  relay-connection-types-spec: error
+  relay-page-info-spec: error
+  require-deprecation-reason: error
+
+  no-scalar-any: error
+  no-unreachable-types: error
+  no-hashtag-description: error
+
+schemaPaths:
+  - "graphql/schema/**/*.graphqls"
+
+extensions:
+  - graphqls

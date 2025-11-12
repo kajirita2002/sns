@@ -1,0 +1,19 @@
+type FollowerConnection {
+  edges: [FollowerEdge!]!
+  pageInfo: PageInfo!
+}
+
+type FollowerEdge {
+  node: Follower!
+  cursor: String!
+}
+
+type FolloweeConnection {
+  edges: [FolloweeEdge!]!
+  pageInfo: PageInfo!
+}
+
+type FolloweeEdge {
+  node: Followee!
+  cursor: String!
+}

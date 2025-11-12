@@ -1,0 +1,56 @@
+package es256
+
+// テストでは証明書チェーンを再現するために実際のdev環境におけるca証明書のエンドポイント及び発行された証明書を利用しています。
+// そのため証明書の期限が切れる場合があります。
+// 以下の手順に沿ってテストで利用する証明書を更新してください。
+
+// 1. dev 環境の証明書を取得する
+// https://console.cloud.google.com/security/cas/certificates;location=asia-northeast1?project=gcp-abema-dev
+// 2. 該当証明書の公開鍵に対応する秘密鍵の SHA-224 ハッシュ値を取得する。
+// 3. `testKid` 定数の値をハッシュ値で更新する。
+// 4. `testLeafCertPEM` 定数の値を当該証明書で更新する。
+// 5. テストで利用している公開鍵 (`testPublicKeyPEM`) を更新する。
+// 6. (CA 証明書も更新対象の場合) `testCACertURL` と `testCACertPEM` の値を更新する。
+
+const (
+	testPublicKeyPEM = `-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEWCV0q9uE7jJXMMiK0ARJCXk8BFk
+/8IG1Lh68sQPONWI0Y0NWUU9EvESM+/ZCWdt1aARJyeZQ2jwuz3xMZPQdw==
+-----END PUBLIC KEY-----
+`
+	testKid         = "20d59bb1baf5d4088dab4fce236518a85e4eb49688192b8cd76bed6f"
+	testLeafCertPEM = `-----BEGIN CERTIFICATE-----
+MIICrDCCAlKgAwIBAgITQOd5Yaqkt5wEzAAQuoBeGyrUhTAKBggqhkjOPQQDAjBX
+MQswCQYDVQQGEwJKUDEOMAwGA1UECBMFVG9reW8xEzARBgNVBAcTClNoaWJ1eWEt
+a3UxEDAOBgNVBAoTB0FiZW1hVFYxETAPBgNVBAMTCGFiZW1hLnR2MB4XDTI1MDkw
+NDA5Mjc0MloXDTI3MDkwNDA5Mjc0MVowLjEQMA4GA1UEChMHQWJlbWFUVjEaMBgG
+A1UEAxMRZGV2LWF1dGguYWJlbWEudHYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNC
+AAQRYJXSr24TuMlcwyIrQBEkJeTwEWT/wgbUuHryxA841YjRjQ1ZRT0S8RIz79kJ
+Z23VoBEnJ5lDaPC7PfExk9B3o4IBJDCCASAwDgYDVR0PAQH/BAQDAgeAMB0GA1Ud
+DgQWBBQr08Q7Qg+TgbwHkH+FXjC51Tt9BDAfBgNVHSMEGDAWgBSkuang3YvlYTWF
+MEBzL158EaihTjBrBggrBgEFBQcBAQRfMF0wWwYIKwYBBQUHMAKGT2h0dHA6Ly9n
+Y3AtYWJlbWEtZGV2LWF1dGgtY2Euc3RvcmFnZS5nb29nbGVhcGlzLmNvbS81MTEz
+NzcwMjdiOWQ3MmMxNjkyYi9jYS5jcnQwYQYDVR0fBFowWDBWoFSgUoZQaHR0cDov
+L2djcC1hYmVtYS1kZXYtYXV0aC1jYS5zdG9yYWdlLmdvb2dsZWFwaXMuY29tLzUx
+MTM3NzAyN2I5ZDcyYzE2OTJiL2NybC5jcmwwCgYIKoZIzj0EAwIDSAAwRQIhAKXD
+VcL+jATIgoz5g3GHngkuiiWHhC8b0cB3FRaVYFttAiAHpExjo0A00g/r3pWnG9HX
+fFStCBGRKSPFXjobqclbmQ==
+-----END CERTIFICATE-----
+`
+	testCACertURL = "https://storage.googleapis.com/gcp-abema-dev-auth-ca/511377027b9d72c1692b/ca.crt"
+	testCACertPEM = `-----BEGIN CERTIFICATE-----
+MIICKDCCAc6gAwIBAgIUAPa7r2De2Hv9/cZZlULF/kRX3D8wCgYIKoZIzj0EAwIw
+VzELMAkGA1UEBhMCSlAxDjAMBgNVBAgTBVRva3lvMRMwEQYDVQQHEwpTaGlidXlh
+LWt1MRAwDgYDVQQKEwdBYmVtYVRWMREwDwYDVQQDEwhhYmVtYS50djAeFw0yMTEw
+MDEwMzA1MjJaFw0zMTA5MjkwMzA1MjFaMFcxCzAJBgNVBAYTAkpQMQ4wDAYDVQQI
+EwVUb2t5bzETMBEGA1UEBxMKU2hpYnV5YS1rdTEQMA4GA1UEChMHQWJlbWFUVjER
+MA8GA1UEAxMIYWJlbWEudHYwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAStSgow
+xv6jAEYhF6zBp+A8Bze8louIThqdHPfi9gPXH/eFvD8HP1X4gb23PuNj3VJGi86H
+XSg7oN8hJz/0a8B6o3gwdjAOBgNVHQ8BAf8EBAMCAYYwEwYDVR0lBAwwCgYIKwYB
+BQUHAwIwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUpLmp4N2L5WE1hTBAcy9e
+fBGooU4wHwYDVR0jBBgwFoAUpLmp4N2L5WE1hTBAcy9efBGooU4wCgYIKoZIzj0E
+AwIDSAAwRQIgcEgOJI9gxE+/hD6dHu4P6gM9Uv4vF91Jvs98tt9Y3OUCIQCHMtyo
+tfJeHyaYgwoKHiW4GIWOLdNeOhcmwlquSkX3zg==
+-----END CERTIFICATE-----
+`
+)

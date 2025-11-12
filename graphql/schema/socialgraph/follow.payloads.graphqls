@@ -1,0 +1,11 @@
+type FollowPayload {
+  ok: Boolean!
+  targetId: ID!
+  errors: [FieldError!]
+}
+
+type UnfollowPayload {
+  ok: Boolean!
+  targetId: ID!
+  errors: [FieldError!]
+}

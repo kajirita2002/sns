@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+import "codegen/codegenvalidation/ext.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message ErrorReportConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+  };
+
+  option (codegen.validation.message) = {
+    enabled: true,
+    if: "message.enabled == true",
+  };
+
+  bool enabled = 1 [(codegen.log.field).loggable = true];
+
+  repeated string backend_types = 2 [
+    (codegen.validation.field)   = { validator_funcs: [ 'ElementIn("bugsnag")' ] },
+    (codegen.log.field).loggable = true
+  ];
+
+  optional BugSnagConfig bug_snag = 3 [
+    (codegen.config.field).env_prefix = "BUGSNAG_",
+    (codegen.validation.field)        = {
+      if: "list_contain(message.backend_types, 'bugsnag')",
+      validator_funcs: [ "Exist" ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+}
+
+message BugSnagConfig {
+  string api_key = 1 [
+    (codegen.validation.field)             = { validator_funcs: [ "NotEmpty" ] },
+    (codegen.log.field).loggable_with_mask = true
+  ];
+}

@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegen.proto";
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+import "codegen/codegenvalidation/ext.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message ProfileConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+  };
+
+  option (codegen.validation.message) = {
+    enabled: true,
+    if: "message.enabled == true",
+  };
+
+  bool enabled = 1 [(codegen.log.field).loggable = true];
+
+  repeated string backend_types = 2 [
+    (codegen.validation.field) = {
+      validator_funcs: [ 'ElementIn("datadog", "gcp", "pyroscope")' ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  repeated string resource_types = 3 [
+    (codegen.config.field).default = "cpu,allocs,heap,block,mutex,goroutine",
+    (codegen.validation.field)     = {
+      validator_funcs: [
+        'ElementIn("cpu", "allocs", "heap", "block", "mutex", "goroutine")'
+      ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  int32 mutex_profile_fraction = 4 [
+    (codegen.config.field).default = "5",
+    (codegen.log.field).loggable   = true
+  ];
+
+  int32 block_profile_fraction = 5 [
+    (codegen.config.field).default = "5",
+    (codegen.log.field).loggable   = true
+  ];
+
+  optional ProfilePyroscopeConfig pyroscope = 6 [
+    (codegen.validation.field) = {
+      if: "list_contain(message.backend_types, 'pyroscope')",
+      validator_funcs: [ "Exist" ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+
+  optional ProfileDatadogConfig datadog = 7 [
+    (codegen.validation.field) = {
+      if: "list_contain(message.backend_types, 'datadog')",
+      validator_funcs: [ "Exist" ]
+    },
+    (codegen.log.field).loggable = true
+  ];
+}
+
+message ProfilePyroscopeConfig {
+  string address = 1 [
+    (codegen.validation.field)   = { validator_funcs: [ "NotEmpty" ] },
+    (codegen.log.field).loggable = true
+  ];
+
+  codegen.Duration upload_rate = 2 [
+    (codegen.config.field).default = "10s",
+    (codegen.log.field).loggable   = true
+  ];
+}
+
+message ProfileDatadogConfig {
+  string agent_host = 1 [
+    (codegen.validation.field)   = { validator_funcs: [ "NotEmpty" ] },
+    (codegen.log.field).loggable = true
+  ];
+
+  int32 agent_port = 2 [
+    (codegen.config.field).default = "8126",
+    (codegen.log.field).loggable   = true
+  ];
+}

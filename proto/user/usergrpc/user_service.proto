@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package kajirita2002.user.grpc;
+
+import "user/usergrpc/user.proto";
+import "user/usergrpc/user_profile.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/user/usergrpc";
+
+service UserService {
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+  rpc BatchGetUsers(BatchGetUsersRequest) returns (BatchGetUsersResponse);
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+
+  rpc GetUserProfile(GetUserProfileRequest) returns (GetUserProfileResponse);
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string email    = 2;
+  string bio      = 3;
+}
+
+message CreateUserResponse {
+  User user = 1;
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message GetUserResponse {
+  User user = 1;
+}
+
+message BatchGetUsersRequest {
+  repeated string ids = 1;
+}
+
+message BatchGetUsersResponse {
+  repeated User users = 1;
+}
+
+message UpdateUserRequest {
+  User user = 1;
+}
+
+message UpdateUserResponse {
+  User user = 1;
+}
+
+message DeleteUserRequest {
+  string id = 1;
+}
+
+message DeleteUserResponse {
+  // 削除されたUser（削除前の状態）
+  User user = 1;
+}
+
+message ListUsersRequest {
+  // AIP-158準拠: 取得する最大件数（デフォルト: 10）
+  int32 page_size = 1;
+
+  // AIP-158準拠: 次のページのトークン（初回は空文字列）
+  string page_token = 2;
+
+  // AIP-160準拠: フィルタ文字列（例: "username = 'john' OR email = 'john@example.com'"）
+  string filter = 3;
+
+  // AIP-160準拠: ソート順（例: "created_at desc"）
+  string order_by = 4;
+}
+
+message ListUsersResponse {
+  // 取得したUser一覧
+  repeated User users = 1;
+
+  // AIP-158準拠: 次のページがある場合のトークン（最終ページの場合は空文字列）
+  string next_page_token = 2;
+
+  // 総件数（オプショナル: ページネーションには不要だが、UIに便利）
+  int32 total_count = 3;
+}
+
+message GetUserProfileRequest {
+  string user_id = 1;
+}
+
+message GetUserProfileResponse {
+  UserProfile user_profile = 1;
+}

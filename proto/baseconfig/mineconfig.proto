@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+import "codegen/codegenvalidation/ext.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message MineConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+  };
+
+  string id = 1 [
+    (codegen.validation.field)             = { validator_funcs: [ "NotEmpty" ] },
+    (codegen.log.field).loggable_with_mask = true
+  ];
+}

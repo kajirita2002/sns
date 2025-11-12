@@ -1,0 +1,14 @@
+version: v2
+
+# Filter to only generate for proto files in the current directory.
+inputs:
+  - directory: ../
+    paths:
+      - .
+
+# List of plugins to run.
+plugins:
+  - local: ["go", "run", "../../codegen"]
+    out: ../../protogo
+    opt:
+      - enable_codegen_modules=config;log;validation

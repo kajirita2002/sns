@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package sns.baseconfig;
+
+import "codegen/codegen.proto";
+import "codegen/codegenconfig/ext.proto";
+import "codegen/codegenlog/ext.proto";
+import "codegen/codegenvalidation/ext.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/baseconfig";
+
+message MongoDBConfig {
+  option (codegen.config.message) = {
+    enabled: true,
+  };
+
+  string url = 1 [
+    (codegen.validation.field)   = { validator_funcs: [ "NotEmpty" ] },
+    (codegen.log.field).loggable = true
+  ];
+
+  codegen.Duration timeout = 2 [
+    (codegen.config.field).default = "10s",
+    (codegen.log.field).loggable   = true
+  ];
+
+  optional string username = 3
+      [(codegen.log.field).loggable_with_mask = true];
+
+  optional string password = 4
+      [(codegen.log.field).loggable_with_mask = true];
+}

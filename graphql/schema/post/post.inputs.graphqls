@@ -1,0 +1,9 @@
+input CreatePostInput {
+  title: String!
+  body: String!
+}
+
+input UpdatePostInput {
+  title: String
+  body: String
+}

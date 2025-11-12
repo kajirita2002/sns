@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package codegen.config;
+
+import "google/protobuf/descriptor.proto";
+
+option go_package = "github.com/kajirita2002/sns/protogo/codegen/codegenconfig";
+
+extend google.protobuf.MessageOptions { MessageOptionConfig message = 3000; }
+
+message MessageOptionConfig {
+  bool   enabled             = 1;
+  bool   usage_guide_enabled = 2;
+  string env_prefix          = 3;
+}
+
+extend google.protobuf.FieldOptions { FieldOptionConfig field = 3000; }
+
+message FieldOptionConfig {
+  string env_name   = 1;
+  string env_prefix = 2;
+  string default    = 3;
+}

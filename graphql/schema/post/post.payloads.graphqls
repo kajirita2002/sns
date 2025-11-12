@@ -1,0 +1,4 @@
+type PostPayload {
+  post: Post
+  errors: [FieldError!]
+}
